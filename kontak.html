@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengenal Alam Semesta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>🌌 Mengenal Alam Semesta</h1>
+           <nav>
+            <a href="index.html">Beranda</a>
+            <a href="planet.html">Planet</a>
+            <a href="galaksi.html">Galaksi</a>
+            <a href="video.html">Video</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+        </div>
+    </header>
+
+
+<!-- FORM KRITIK & SARAN -->
+<section class="feedback-section">
+    <div class="kontak-saya">
+    <h2>Kontak Saya</h2>
+    <div class="kontak-item">
+        <span>Nama</span>
+        <p>Muhamad Dahlan Al Fahrezi</p>
+    </div>
+    <div class="kontak-item">
+        <span>Nomor Telepon</span>
+        <p>081289865376</p>
+    </div>
+    <div class="kontak-item">
+        <span>Email</span>
+        <p>dahlanalfahrezi898@gmail.com</p>
+    </div>
+</div>
+    <h2 class="feedback-title">🌙 Beri Nilai Situs Web Saya!</h2>
+    <p class="feedback-subtitle">
+        Beri tahu kami pengalaman Anda menggunakan situs ini.
+    </p>
+    <form class="feedback-form" action="#" method="post">
+
+    <div class="form-row">
+        <div class="form-group">
+            <label>Nama Depan</label>
+            <input type="text" name="nama_depan" placeholder="Nama Depan" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Belakang</label>
+            <input type="text" name="nama_belakang" placeholder="Nama Belakang" required>
+        </div>
+    </div>
+
+    <div class="form-group single">
+        <label>E-mail</label>
+        <input type="email" name="email" placeholder="contoh: nama@contoh.com" required>
+    </div>
+
+    <div class="form-group single">
+        <label>Berikan peringkat situs saya:</label>
+
+        <div class="rating" id="rating">
+            <span data-value="1">1</span>
+            <span data-value="2">2</span>
+            <span data-value="3">3</span>
+            <span data-value="4">4</span>
+            <span data-value="5">5</span>
+        </div>
+
+        <input type="hidden" name="rating" id="ratingValue">
+        <p id="rating-result" class="rating-result"></p>
+    </div>
+
+    <div class="form-group single">
+        <label>Saran atau Masukan</label>
+        <textarea name="saran" placeholder="Ketik di sini..." required></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn">Kirim</button>
+
+    <div id="hasilForm" class="hasil-form">
+    <h3>Riwayat Kiriman</h3>
+    </div>
+
+</form>
+
+    </section>
+    <footer>
+        <p>&copy; 2025 Muhamad Dahlan Al Fahrezi</p>
+    </footer>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const ratingItems = document.querySelectorAll("#rating span");
+    const ratingResult = document.getElementById("rating-result");
+    const ratingInput = document.getElementById("ratingValue");
+    const form = document.querySelector(".feedback-form");
+    const hasilForm = document.getElementById("hasilForm");
+
+    let pesanRating = "";
+    let jumlahKiriman = 0;
+
+    const messages = {
+        1: "Butuh pengembangan lagi.",
+        2: "Cukup baik, tapi masih bisa ditingkatkan.",
+        3: "Sudah bagus.",
+        4: "Bagus! Saya menyukainya.",
+        5: "Bagus sekali! Pertahankan!"
+    };
+
+    // Klik rating
+    ratingItems.forEach(item => {
+        item.addEventListener("click", function () {
+            ratingItems.forEach(i => i.classList.remove("active"));
+            this.classList.add("active");
+
+            const value = this.getAttribute("data-value");
+            ratingInput.value = value;
+            pesanRating = messages[value];
+            ratingResult.textContent = pesanRating;
+        });
+    });
+
+    const submitButton = document.querySelector(".submit-btn");
+    const popup = document.getElementById("popupSuccess");
+    const closePopup = document.getElementById("closePopup");
+
+    submitButton.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        // ambil data form
+        const namaDepan = form.nama_depan.value;
+        const namaBelakang = form.nama_belakang.value;
+        const email = form.email.value;
+        const saran = form.saran.value;
+
+        if (!pesanRating) {
+            alert("Silakan pilih rating terlebih dahulu.");
+            return;
+        }
+
+        jumlahKiriman++;
+
+        // tambah riwayat (append)
+        hasilForm.innerHTML += `
+            <div class="riwayat-item">
+                <h4>Kiriman #${jumlahKiriman}</h4>
+                <p><strong>Nama:</strong> ${namaDepan} ${namaBelakang}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Rating:</strong> ${pesanRating}</p>
+                <p><strong>Saran:</strong> ${saran}</p>
+            </div>
+        `;
+
+        // tampilkan popup
+        popup.style.display = "flex";
+
+        // reset form
+        form.reset();
+        ratingItems.forEach(i => i.classList.remove("active"));
+        ratingResult.textContent = "";
+        ratingInput.value = "";
+        pesanRating = "";
+    });
+
+    closePopup.addEventListener("click", function () {
+        popup.style.display = "none";
+    });
+});
+</script>
+
+<!-- POPUP SUKSES -->
+<div id="popupSuccess" class="popup">
+    <div class="popup-box">
+        <p>Saran dan Masukan Anda telah terkirim!</p>
+        <button id="closePopup">OK</button>
+    </div>
+</div>
